@@ -1,0 +1,26 @@
+# A tiny version of the main model that trains on a laptop CPU in about a minute.
+# It inherits everything from the real main config and only shrinks the sizes.
+inherit: ../../configs/main.yaml
+run_name: toy
+
+data:
+  vocab_size: 512            # toy tokenizer built by course.helpers.make_toy_dataset()
+
+model:
+  block_size: 128
+  n_layer: 2
+  n_head: 4
+  n_embd: 128
+
+train:
+  batch_size: 16
+  grad_accum_steps: 1
+  max_steps: 300
+  warmup_steps: 30
+  lr: 3.0e-3
+  min_lr: 3.0e-4
+  eval_interval: 50
+  eval_iters: 5
+  log_interval: 10
+  ckpt_interval: 50
+  dtype: float32

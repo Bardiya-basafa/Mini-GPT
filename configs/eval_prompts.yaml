@@ -1,0 +1,30 @@
+# Fixed story beginnings for qualitative evaluation, similar in spirit to the
+# TinyStories paper's evaluation prompts. Each one tests something different:
+# naming/character consistency, cause and effect, emotions, dialogue, a problem to solve.
+prompts:
+  - "Once upon a time, there was a little girl named Lily. She loved to"
+  - "Tom and his dog Max went to the park. Suddenly,"
+  - "One day, a small bird found a shiny key in the grass."
+  - "Sam wanted to build the biggest sandcastle on the beach, but"
+  - "The little red car was sad because"
+  - "Mia had a big box of crayons. She wanted to draw"
+  - "In a small village, there lived an old man who had a magic hat."
+  - "Ben was scared of the dark. One night,"
+  - "\"Can I have a cookie?\" asked Timmy. His mom said,"
+  - "Lucy found a puppy that was lost in the rain. She"
+
+# Decoding settings used for every prompt.
+decoding:
+  greedy:
+    greedy: true
+  temp0.7_topk50:
+    temperature: 0.7
+    top_k: 50
+  temp1.0_topp0.9:
+    temperature: 1.0
+    top_p: 0.9
+  temp1.0_pure:
+    temperature: 1.0
+
+max_new_tokens: 200
+seed: 42

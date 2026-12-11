@@ -1,0 +1,14 @@
+# PyTorch is preinstalled on Colab; >=2.1 is needed for nn.LayerNorm(bias=...).
+torch>=2.1
+numpy
+regex            # Unicode-aware regex for GPT-2 pre-tokenization (\p{L}, \p{N})
+pyyaml
+tqdm
+matplotlib
+datasets>=2.14   # downloading TinyStories only
+tokenizers>=0.15 # comparison baseline only (bpe/compare_hf.py)
+pytest
+
+# Optional extras (not installed by default):
+#   pip install -U anthropic   # llm_judge.py (skipped automatically without an API key)
+#   pip install wandb          # --wandb logging

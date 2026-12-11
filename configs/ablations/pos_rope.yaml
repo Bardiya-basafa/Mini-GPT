@@ -1,0 +1,5 @@
+# Rotary position embeddings instead of learned absolute ones.
+inherit: base.yaml
+run_name: abl_pos_rope
+model:
+  pos_encoding: rope

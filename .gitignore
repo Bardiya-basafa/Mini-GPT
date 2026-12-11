@@ -1,0 +1,27 @@
+# Data, checkpoints and local working directories
+workdir/
+*.bin
+*.bin.tmp
+*.pt
+*.pt.tmp
+wandb/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Notebooks / editors / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Large per-run artefacts that may be copied into results/ from Drive
+results/**/judge_scores.jsonl
+
+# Scratch files created by the course notebooks
+course/_work/

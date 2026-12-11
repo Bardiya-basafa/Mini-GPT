@@ -1,0 +1,3 @@
+# Model size: ~12.3M parameters. Identical to the baseline, so it shares its run directory.
+inherit: base.yaml
+run_name: abl_baseline

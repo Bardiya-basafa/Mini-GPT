@@ -1,0 +1,12 @@
+# Shared base of all ablation runs. Same architecture/hyper-parameters as the
+# main model, but a smaller, *equal* training budget for every run:
+# 2,000 steps x 32,768 tokens = 65.5M tokens per run.
+inherit: ../main.yaml
+run_name: abl_baseline
+
+train:
+  max_steps: 2000
+  warmup_steps: 200
+  eval_interval: 100
+  eval_iters: 20
+  ckpt_interval: 250

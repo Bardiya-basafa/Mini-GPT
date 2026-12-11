@@ -1,0 +1,5 @@
+# Weight tying off: separate output projection (+1.57M parameters).
+inherit: base.yaml
+run_name: abl_tie_off
+model:
+  tie_weights: false

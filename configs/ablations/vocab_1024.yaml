@@ -1,0 +1,5 @@
+# Vocabulary size 1024 (needs: python -m data.prepare --vocab_size 1024).
+inherit: base.yaml
+run_name: abl_vocab_1024
+data:
+  vocab_size: 1024

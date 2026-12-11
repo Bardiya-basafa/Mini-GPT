@@ -1,0 +1,24 @@
+# Ablation groups used by run_ablations.py. Each group compares runs at an equal
+# training-token budget; configs with the same run_name (the baseline) are trained once.
+model_size:
+  title: "Model size"
+  runs:
+    - {label: "3M", config: size_3m.yaml}
+    - {label: "12M", config: size_12m.yaml}
+    - {label: "30M", config: size_30m.yaml}
+vocab_size:
+  title: "Vocabulary size"
+  runs:
+    - {label: "V=1024", config: vocab_1024.yaml}
+    - {label: "V=4096", config: vocab_4096.yaml}
+    - {label: "V=8192", config: vocab_8192.yaml}
+pos_encoding:
+  title: "Positional encoding"
+  runs:
+    - {label: "learned", config: pos_learned.yaml}
+    - {label: "RoPE", config: pos_rope.yaml}
+weight_tying:
+  title: "Weight tying"
+  runs:
+    - {label: "tied", config: tie_on.yaml}
+    - {label: "untied", config: tie_off.yaml}

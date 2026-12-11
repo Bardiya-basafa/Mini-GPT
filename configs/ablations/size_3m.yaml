@@ -1,0 +1,7 @@
+# Model size: ~3.1M parameters (5 layers, 192 dims).
+inherit: base.yaml
+run_name: abl_size_3m
+model:
+  n_layer: 5
+  n_head: 4          # head_dim 48
+  n_embd: 192

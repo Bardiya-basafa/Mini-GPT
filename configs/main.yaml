@@ -1,0 +1,40 @@
+# Main model: ~12.3M parameters, trained on ~328M tokens (~0.6 epochs of TinyStories).
+# Expected wall time on a free Colab T4: roughly 1-2 hours (see README).
+run_name: main
+
+data:
+  vocab_size: 4096          # tokenizer + dataset: $MINIGPT_DATA/tinystories_v4096
+
+model:
+  block_size: 256           # context length (TinyStories stories average ~200 tokens)
+  n_layer: 6
+  n_head: 6                 # head_dim = 384 / 6 = 64
+  n_embd: 384
+  mlp_ratio: 4
+  dropout: 0.0              # < 1 epoch of data: no repeated tokens, so nothing to overfit
+  bias: true
+  pos_encoding: learned     # learned | rope
+  tie_weights: true
+  attn_impl: sdpa           # sdpa (fused kernels, fast) | manual (explicit softmax(QK^T)V)
+
+train:
+  batch_size: 64            # micro-batch (sequences)
+  grad_accum_steps: 2       # -> 128 sequences x 256 tokens = 32,768 tokens per optimizer step
+  max_steps: 10000          # 10k x 32,768 = 327.7M tokens
+  lr: 1.0e-3                # small models tolerate (and benefit from) a high LR
+  min_lr: 1.0e-4            # cosine floor = lr / 10
+  warmup_steps: 500
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95               # lower than Adam's 0.999: reacts faster to curvature changes (GPT-3 setting)
+  eps: 1.0e-8
+  grad_clip: 1.0
+  dtype: float16            # T4 has fp16 tensor cores but no fast bf16
+  compile: false            # set true (or pass --compile) for ~1.2-1.5x speed after a ~1 min compile
+  eval_interval: 500
+  eval_iters: 40            # 40 x 64 x 256 = 655k tokens per split per evaluation
+  log_interval: 20
+  ckpt_interval: 500        # ~5-10 min of training lost at most on a disconnect
+  seed: 1337
+  wandb: false
+  wandb_project: mini-gpt
